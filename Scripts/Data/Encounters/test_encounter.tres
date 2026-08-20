@@ -1,0 +1,42 @@
+[gd_resource type="Resource" script_class="BattleEncounter" format=3 uid="uid://bkjuw0m8i1h7h"]
+
+[ext_resource type="Script" uid="uid://ch3si5ohwwj6h" path="res://Scripts/Data/EnemySlot.cs" id="1_xeqa6"]
+[ext_resource type="Script" uid="uid://bjoloo5y1ff1p" path="res://Scripts/Data/CharacterStats.cs" id="2_886n6"]
+[ext_resource type="Script" uid="uid://d1cf4mb7iqih1" path="res://Scripts/Data/BattleEncounter.cs" id="2_ex45b"]
+
+[sub_resource type="Resource" id="Resource_tvc3e"]
+script = ExtResource("2_886n6")
+CharacterName = "Bandit1"
+MaxHP = 80
+CurrentHP = 80
+Attack = 8
+Speed = 7
+metadata/_custom_type_script = "uid://bjoloo5y1ff1p"
+
+[sub_resource type="Resource" id="Resource_886n6"]
+script = ExtResource("1_xeqa6")
+PosX = -2.0
+EnemyStats = SubResource("Resource_tvc3e")
+metadata/_custom_type_script = "uid://ch3si5ohwwj6h"
+
+[sub_resource type="Resource" id="Resource_qwrxy"]
+script = ExtResource("2_886n6")
+CharacterName = "Bandit2"
+MaxHP = 80
+CurrentHP = 80
+Attack = 8
+Speed = 7
+metadata/_custom_type_script = "uid://bjoloo5y1ff1p"
+
+[sub_resource type="Resource" id="Resource_ctukx"]
+script = ExtResource("1_xeqa6")
+PosX = 2.0
+EnemyStats = SubResource("Resource_qwrxy")
+metadata/_custom_type_script = "uid://ch3si5ohwwj6h"
+
+[resource]
+script = ExtResource("2_ex45b")
+EncounterName = "Test Encounter"
+ActiveSlots = Array[ExtResource("1_xeqa6")]([SubResource("Resource_886n6"), SubResource("Resource_ctukx")])
+IsPrefixed = true
+metadata/_custom_type_script = "uid://d1cf4mb7iqih1"

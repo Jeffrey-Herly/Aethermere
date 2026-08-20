@@ -1,0 +1,121 @@
+[gd_scene format=3 uid="uid://b0msvp47d8gri"]
+
+[ext_resource type="Script" uid="uid://qkw47e04x74c" path="res://Scripts/Battle/BattleManager.cs" id="1_anwxn"]
+[ext_resource type="Script" uid="uid://b4phpig5lnlg3" path="res://Scripts/Battle/BattleInputHandler.cs" id="2_e5vbs"]
+[ext_resource type="Script" uid="uid://c7bm6mxu674b" path="res://Scripts/Battle/CameraController.cs" id="3_3gnqe"]
+[ext_resource type="Script" uid="uid://b07rd7x48uarf" path="res://Scripts/Battle/CharacterBattle.cs" id="4_e5vbs"]
+[ext_resource type="Script" uid="uid://bjoloo5y1ff1p" path="res://Scripts/Data/CharacterStats.cs" id="5_3gnqe"]
+[ext_resource type="Script" uid="uid://d14b4yuavarpe" path="res://Scripts/Battle/ActionMenu.cs" id="7_20f6w"]
+[ext_resource type="Resource" uid="uid://bkjuw0m8i1h7h" path="res://Scripts/Data/Encounters/test_encounter.tres" id="8_ed262"]
+[ext_resource type="Script" uid="uid://lccvwvky2cgw" path="res://Scripts/Battle/EncounterManager.cs" id="8_w4764"]
+
+[sub_resource type="Environment" id="Environment_5h2n5"]
+background_mode = 2
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_bd37w"]
+
+[sub_resource type="Resource" id="Resource_3jtr0"]
+script = ExtResource("5_3gnqe")
+CharacterName = "Character1"
+metadata/_custom_type_script = "uid://bjoloo5y1ff1p"
+
+[sub_resource type="BoxMesh" id="BoxMesh_3jtr0"]
+size = Vector3(1, 2, 0.1)
+
+[sub_resource type="Resource" id="Resource_3gnqe"]
+script = ExtResource("5_3gnqe")
+CharacterName = "Character2"
+metadata/_custom_type_script = "uid://bjoloo5y1ff1p"
+
+[sub_resource type="Resource" id="Resource_gt16y"]
+script = ExtResource("5_3gnqe")
+CharacterName = "Character3"
+metadata/_custom_type_script = "uid://bjoloo5y1ff1p"
+
+[sub_resource type="Resource" id="Resource_20f6w"]
+script = ExtResource("5_3gnqe")
+CharacterName = "Character4"
+metadata/_custom_type_script = "uid://bjoloo5y1ff1p"
+
+[node name="BattleScene" type="Node3D" unique_id=2099066061]
+script = ExtResource("1_anwxn")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1265893570]
+transform = Transform3D(1, 0, 0, 0, 0.9396926, 0.34202012, 0, -0.34202012, 0.9396926, 0, 3, 6)
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1275719775]
+transform = Transform3D(1, 0, 0, 0, 0.70710677, 0.70710677, 0, -0.70710677, 0.70710677, 0, 0, 0)
+shadow_enabled = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1873516297]
+environment = SubResource("Environment_5h2n5")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1645803291]
+transform = Transform3D(10, 0, 0, 0, 10, 0, 0, 0, 10, -0.0048975945, 0, 0.03988886)
+mesh = SubResource("PlaneMesh_bd37w")
+
+[node name="InputHandler" type="Node" parent="." unique_id=431933132]
+script = ExtResource("2_e5vbs")
+
+[node name="CameraRig" type="Node3D" parent="." unique_id=651910038]
+script = ExtResource("3_3gnqe")
+
+[node name="Character1" type="Node3D" parent="." unique_id=153781514]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5, 0, 0)
+script = ExtResource("4_e5vbs")
+Stats = SubResource("Resource_3jtr0")
+
+[node name="Sprite3D" type="Sprite3D" parent="Character1" unique_id=173154266]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Character1" unique_id=1531289096]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5, 0, 0)
+mesh = SubResource("BoxMesh_3jtr0")
+
+[node name="Character2" type="Node3D" parent="." unique_id=984857474]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 0, 0)
+script = ExtResource("4_e5vbs")
+Stats = SubResource("Resource_3gnqe")
+PositionSlot = 2
+
+[node name="Sprite3D" type="Sprite3D" parent="Character2" unique_id=311262153]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Character2" unique_id=134027989]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 0, 0)
+mesh = SubResource("BoxMesh_3jtr0")
+
+[node name="Character3" type="Node3D" parent="." unique_id=643922162]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0, 0)
+script = ExtResource("4_e5vbs")
+Stats = SubResource("Resource_gt16y")
+PositionSlot = 3
+
+[node name="Sprite3D" type="Sprite3D" parent="Character3" unique_id=194637716]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Character3" unique_id=1046888772]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0, 0)
+mesh = SubResource("BoxMesh_3jtr0")
+
+[node name="Character4" type="Node3D" parent="." unique_id=1429090994]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.56, 0, 0)
+script = ExtResource("4_e5vbs")
+Stats = SubResource("Resource_20f6w")
+PositionSlot = 4
+
+[node name="Sprite3D" type="Sprite3D" parent="Character4" unique_id=971692782]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Character4" unique_id=2116244377]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, 0, 0)
+mesh = SubResource("BoxMesh_3jtr0")
+
+[node name="BattleUI" type="CanvasLayer" parent="." unique_id=643005693]
+
+[node name="ActionMenuContainer" type="Control" parent="BattleUI" unique_id=1631448302]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("7_20f6w")
+
+[node name="EncounterManager" type="Node" parent="." unique_id=153741709]
+script = ExtResource("8_w4764")
+Encounter = ExtResource("8_ed262")
