@@ -52,7 +52,10 @@ public partial class TargetingSystem : Node
         {
             // Konversi posisi 3D target ke posisi 2D layar
             Vector2 screenPos = _camera.UnprojectPosition(target.GlobalPosition);
+            GD.Print($"{target.Name} GlobalPos: {target.GlobalPosition} → ScreenPos: {screenPos}");
+
             float distance = mousePos.DistanceTo(screenPos);
+
             GD.Print($"Target {target.Name} screen pos: {screenPos}, distance: {distance}");
 
             // Kalau klik dalam radius 80px dari center target

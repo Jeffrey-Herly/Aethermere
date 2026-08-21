@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="CharacterStats" format=3 uid="uid://0ks60rana2fw"]
+
+[ext_resource type="Script" uid="uid://bjoloo5y1ff1p" path="res://Scripts/Data/CharacterStats.cs" id="1_hlfhw"]
+
+[resource]
+script = ExtResource("1_hlfhw")
+CharacterName = "Bandit1"
+metadata/_custom_type_script = "uid://bjoloo5y1ff1p"

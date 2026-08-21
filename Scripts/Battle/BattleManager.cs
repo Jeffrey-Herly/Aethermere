@@ -169,14 +169,16 @@ public partial class BattleManager : Node
 
     private void CheckBattleEnd()
     {
+        GD.Print($"Enemy count: {_enemies.Count}");
+        foreach (var e in _enemies)
+            GD.Print($"  {e.Stats?.CharacterName} IsAlive: {e.IsAlive} IsInstanceValid: {GodotObject.IsInstanceValid(e)}");
+            
         bool allEnemiesDead = _enemies.TrueForAll(e => !e.IsAlive);
-        bool allPlayersDead = _playerParty.TrueForAll(p => !p.IsAlive);
-
+        GD.Print($"All enemies dead: {allEnemiesDead}");
+        
         if (allEnemiesDead)
             EmitSignal(SignalName.BattleEnded, true);
-        else if (allPlayersDead)
-            EmitSignal(SignalName.BattleEnded, false);
-    }
+    }   
     
     public List<CharacterBattle> GetPlayerParty() => _playerParty;
     public List<EnemyBattle> GetEnemies() => _enemies;
