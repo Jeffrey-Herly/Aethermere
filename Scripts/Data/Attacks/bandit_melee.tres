@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="AttackData" format=3 uid="uid://ovbxv7os3egk"]
+
+[ext_resource type="Script" uid="uid://dyhl0ar1ff0p6" path="res://Scripts/Data/AttackData.cs" id="1_fh0aw"]
+
+[resource]
+script = ExtResource("1_fh0aw")
+AttackName = "Slash"
+WindupDuration = 1.0
+TimeAtTarget = 0.5
+metadata/_custom_type_script = "uid://dyhl0ar1ff0p6"

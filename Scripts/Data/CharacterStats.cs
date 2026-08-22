@@ -14,4 +14,7 @@ public partial class CharacterStats : Resource
     [Export] public int MagicAttack { get; set; } = 10;
     [Export] public int MagicDefense { get; set; } = 5;
     [Export] public float ATBMax { get; set; } = 100f;
+
+    // Tambah di dalam class CharacterStats
+    [Export] public Godot.Collections.Array<AttackData> Attacks { get; set; } = new Godot.Collections.Array<AttackData>();
 }

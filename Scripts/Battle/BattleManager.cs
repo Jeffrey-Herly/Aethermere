@@ -67,6 +67,11 @@ public partial class BattleManager : Node
             encounterManager.Initialize(this);
             encounterManager.SetupEncounter();
         }
+
+        // Spawn battle end UI
+        BattleEndUI battleEndUI = new BattleEndUI();
+        _actionMenuContainer.GetParent<CanvasLayer>().AddChild(battleEndUI);
+        battleEndUI.Initialize(this);
     }
     public void RegisterEnemy(EnemyBattle enemy)
     {
@@ -115,14 +120,29 @@ public partial class BattleManager : Node
         if (!_waitingForAction.Contains(character)) return;
 
         CharacterBattle other = _playerParty.Find(c => c.PositionSlot == newSlot);
+        
         if (other != null)
         {
+            // Tukar posisi slot
             int tempSlot = character.PositionSlot;
             character.PositionSlot = newSlot;
             other.PositionSlot = tempSlot;
+
+            // Tukar posisi 3D dengan tween cepat
+            Vector3 posA = character.GlobalPosition;
+            Vector3 posB = other.GlobalPosition;
+
+            var tweenA = character.CreateTween();
+            tweenA.TweenProperty(character, "global_position", posB, 0.15f);
+
+            var tweenB = other.CreateTween();
+            tweenB.TweenProperty(other, "global_position", posA, 0.15f);
         }
         else
         {
+            // Slot kosong — pindah langsung
+            // Cari posisi slot tujuan dari karakter lain sebagai referensi
+            GD.Print($"{character.Stats.CharacterName} moved to slot {newSlot}");
             character.PositionSlot = newSlot;
         }
 

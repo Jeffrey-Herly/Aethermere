@@ -1,8 +1,11 @@
 [gd_resource type="Resource" script_class="CharacterStats" format=3 uid="uid://cei4dxpgynipl"]
 
 [ext_resource type="Script" uid="uid://bjoloo5y1ff1p" path="res://Scripts/Data/CharacterStats.cs" id="1_b2m6l"]
+[ext_resource type="Script" uid="uid://dyhl0ar1ff0p6" path="res://Scripts/Data/AttackData.cs" id="1_dndi0"]
+[ext_resource type="Resource" uid="uid://ovbxv7os3egk" path="res://Scripts/Data/Attacks/bandit_melee.tres" id="2_k2s7l"]
 
 [resource]
 script = ExtResource("1_b2m6l")
 CharacterName = "Bandit2"
+Attacks = Array[ExtResource("1_dndi0")]([ExtResource("2_k2s7l")])
 metadata/_custom_type_script = "uid://bjoloo5y1ff1p"

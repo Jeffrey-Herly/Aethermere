@@ -20,6 +20,18 @@ public partial class EnemyBattle : Node3D
     [Signal] public delegate void EnemyATBFullEventHandler(EnemyBattle enemy);
     [Signal] public delegate void EnemyDiedEventHandler(EnemyBattle enemy);
 
+    private EnemyAttackAnimator _animator;
+
+    private bool _isAttacking = false;
+
+
+    public override void _Ready()
+    {
+        _animator = new EnemyAttackAnimator();
+        AddChild(_animator);
+        _animator.Initialize(this);
+    }
+
 
     public void Initialize(List<CharacterBattle> targets, BattleManager battleManager)
     {
@@ -29,6 +41,8 @@ public partial class EnemyBattle : Node3D
 
     public override void _Process(double delta)
     {
+        if (_isDead || _isAttacking) return; // tambah _isAttacking
+
         if (_isDead) return;
         if (!IsAlive) return;
 
@@ -50,33 +64,62 @@ public partial class EnemyBattle : Node3D
 
     private void ExecuteAction()
     {
+        _isAttacking = true; // set di sini dulu!
+        
         List<CharacterBattle> aliveTargets = _targets.FindAll(t => t.IsAlive);
-        GD.Print($"{Stats.CharacterName} looking for targets: {aliveTargets.Count} alive");
-        if (aliveTargets.Count == 0) return;
+        if (aliveTargets.Count == 0)
+        {
+            _isAttacking = false;
+            return;
+        }
 
-        // Fix: pakai aliveTargets.Count - 1 bukan aliveTargets.Count
         int randomIndex = (int)GD.RandRange(0, aliveTargets.Count - 1);
         CharacterBattle target = aliveTargets[randomIndex];
 
-        PerformAttack(target);
-        ATBCurrent = 0f;
+        AttackData attack = null;
+        if (Stats.Attacks != null && Stats.Attacks.Count > 0)
+        {
+            int attackIndex = (int)GD.RandRange(0, Stats.Attacks.Count - 1);
+            attack = Stats.Attacks[attackIndex];
+        }
+
+        GD.Print($"Attack selected: {(attack != null ? attack.AttackName : "NULL")}");
+        PerformAttack(target, attack);
     }
-    public virtual void PerformAttack(CharacterBattle target)
+    public virtual void PerformAttack(CharacterBattle target, AttackData attack = null)
     {
         GD.Print($"{Stats.CharacterName} attacks {target.Stats.CharacterName}!");
+        _isAttacking = true; // mulai animasi
 
-        if (target.IsDefending)
+        if (attack != null)
         {
-            // Parry sukses!
-            target.OnParrySuccess();
-            GD.Print($"Parry! {target.Stats.CharacterName} blocked the attack!");
+            _animator.PlayAttack(attack, target, () =>
+            {
+                if (target.IsDefending)
+                {
+                    target.OnParrySuccess();
+                    GD.Print($"Parry! {target.Stats.CharacterName} blocked!");
+                }
+                else
+                {
+                    target.TakeDamage(attack.Damage);
+                }
+            }, () =>
+            {
+                // Callback saat animasi selesai penuh
+                ATBCurrent = 0f;
+                _isAttacking = false;
+            });
         }
         else
         {
-            // Hit normal
-            float attack = Stats.Attack;
-            target.TakeDamage((int)attack);
-            GD.Print($"{target.Stats.CharacterName} took {Stats.Attack} damage! HP: {target.Stats.CurrentHP}");
+            if (target.IsDefending)
+                target.OnParrySuccess();
+            else
+                target.TakeDamage(Stats.Attack);
+            
+            ATBCurrent = 0f;
+            _isAttacking = false;
         }
     }
 

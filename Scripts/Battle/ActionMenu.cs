@@ -9,6 +9,8 @@ public partial class ActionMenu : Control
     private VBoxContainer _buttonContainer;
     private string _currentAction = "";
 
+    private bool _isMoveMode = false;
+
     public void Initialize(CharacterBattle character, BattleManager battleManager)
     {
         _character = character;
@@ -91,13 +93,34 @@ public partial class ActionMenu : Control
         QueueFree();
     }
 
-    private void OnMovePressed()
+    private void ExecuteMove(int targetSlot)
     {
-        _battleManager.CancelTargeting();
-        _currentAction = "Move";
-        GD.Print($"{_character.Stats.CharacterName} chose Move");
-        _character.ConsumeATB(_character.Stats.ATBMax * 0.5f);
+        _isMoveMode = false;
+        _battleManager.ExecuteMove(_character, targetSlot);
         _battleManager.GetWaitingCharacters().Remove(_character);
         QueueFree();
     }
+
+
+    private void OnMovePressed()
+    {
+        _battleManager.CancelTargeting();
+        _isMoveMode = true;
+        GD.Print($"{_character.Stats.CharacterName} — select move target (1/2/3/4 or click)");
+        
+        // Targeting allies dengan pointer
+        _battleManager.StartTargetingAllies(_character, (target) =>
+        {
+            if (target == _character) 
+            {
+                // Klik diri sendiri → cancel
+                _isMoveMode = false;
+                return;
+            }
+            ExecuteMove(target.PositionSlot);
+        });
+    }
+
+
+
 }

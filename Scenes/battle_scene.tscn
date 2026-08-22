@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://c7bm6mxu674b" path="res://Scripts/Battle/CameraController.cs" id="3_3gnqe"]
 [ext_resource type="Script" uid="uid://b07rd7x48uarf" path="res://Scripts/Battle/CharacterBattle.cs" id="4_e5vbs"]
 [ext_resource type="Script" uid="uid://bjoloo5y1ff1p" path="res://Scripts/Data/CharacterStats.cs" id="5_3gnqe"]
+[ext_resource type="Script" uid="uid://dyhl0ar1ff0p6" path="res://Scripts/Data/AttackData.cs" id="5_ed262"]
 [ext_resource type="Script" uid="uid://d14b4yuavarpe" path="res://Scripts/Battle/ActionMenu.cs" id="7_20f6w"]
 [ext_resource type="Resource" uid="uid://bkjuw0m8i1h7h" path="res://Scripts/Data/Encounters/test_encounter.tres" id="8_ed262"]
 [ext_resource type="Script" uid="uid://lccvwvky2cgw" path="res://Scripts/Battle/EncounterManager.cs" id="8_w4764"]
